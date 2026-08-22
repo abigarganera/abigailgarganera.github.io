@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
-<rect width="900" height="600" fill="#dfd7d3"/>
-<rect x="120" y="140" width="660" height="300" rx="4" fill="#f8f3f1"/>
-<rect x="190" y="205" width="240" height="150" fill="#d7a59f"/>
-<rect x="480" y="205" width="230" height="24" fill="#b87870" opacity=".7"/>
-<rect x="480" y="252" width="170" height="18" fill="#b87870" opacity=".45"/>
-<rect x="480" y="290" width="195" height="18" fill="#b87870" opacity=".45"/>
-<text x="450" y="520" text-anchor="middle" font-family="Arial" font-size="26" fill="#786d6a">Replace with workspace / real estate image</text>
-</svg>
