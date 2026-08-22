@@ -1,0 +1,2137 @@
+/* ========================================================
+   ABIGAIL PORTFOLIO — NATHAN-INSPIRED EDITORIAL LAYOUT
+   Palette: feminine neutral #dfd7d3 + blush + warm ivory
+   ======================================================== */
+
+:root {
+  --bg: #f8f3f1;
+  --bg-2: #efe7e4;
+  --base: #dfd7d3;
+  --blush: #d7a59f;
+  --blush-deep: #b87870;
+  --ink: #3e3736;
+  --muted: #786d6a;
+  --line: rgba(62, 55, 54, .18);
+  --white: #fff;
+  --max: 1320px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body.menu-open { overflow: hidden; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  width: min(calc(100% - 54px), var(--max));
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: white;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* =========================
+   Header
+   ========================= */
+
+.topbar {
+  background: var(--bg);
+}
+
+.mega-word {
+  position: relative;
+  width: 100vw;
+  margin: 0;
+  padding: 18px 0 0;
+  overflow: hidden;
+  color: var(--blush);
+  line-height: .75;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.mega-word-inner {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  font-size: 18vw;
+  font-weight: 800;
+  letter-spacing: -.085em;
+  line-height: .75;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.nav-row {
+  display: flex;
+  width: 100vw;
+  min-height: 72px;
+  align-items: center;
+  padding: 0 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-brand {
+  display: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.desktop-nav {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.desktop-nav a,
+.mobile-nav a {
+  position: relative;
+  color: var(--ink);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.desktop-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -9px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--blush-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.menu-button span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin: 5px auto;
+  background: var(--ink);
+}
+
+.mobile-nav {
+  display: none;
+}
+
+/* =========================
+   Global section styling
+   ========================= */
+
+.section-block {
+  position: relative;
+  padding: 108px 0;
+}
+
+.side-index {
+  position: absolute;
+  left: -4px;
+  top: 88px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .52rem;
+  letter-spacing: .06em;
+  writing-mode: vertical-rl;
+}
+
+.side-index i {
+  width: 1px;
+  height: 52px;
+  background: var(--muted);
+  opacity: .48;
+}
+
+.eyebrow,
+.section-tag {
+  margin: 0 0 16px;
+  color: var(--blush-deep);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.7rem, 5.4vw, 5.4rem);
+  line-height: .95;
+  letter-spacing: -.065em;
+}
+
+h2 {
+  margin-bottom: 26px;
+  font-size: clamp(2.6rem, 4.5vw, 4.7rem);
+  line-height: .98;
+  letter-spacing: -.058em;
+}
+
+h3 {
+  margin-bottom: 8px;
+}
+
+.outline-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 26px;
+  padding: 0 20px;
+  border: 1px solid var(--blush-deep);
+  color: var(--ink);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: .3s var(--ease);
+}
+
+.outline-button:hover {
+  background: var(--blush-deep);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Hero
+   ========================= */
+
+.hero-section {
+  padding-top: 74px;
+}
+
+.hero-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: .92fr 1.08fr;
+  gap: clamp(64px, 8vw, 130px);
+  align-items: center;
+}
+
+.hero-copy p:not(.eyebrow) {
+  max-width: 470px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.hero-photo {
+  margin: 0;
+  aspect-ratio: .89 / 1;
+  overflow: hidden;
+  background: var(--base);
+}
+
+.hero-photo img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.stats-strip {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 46px auto 0;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stats-strip > div {
+  display: grid;
+  min-height: 96px;
+  align-content: center;
+  justify-items: center;
+  padding: 12px 18px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.stats-strip > div:last-child { border-right: 0; }
+
+.stats-strip strong {
+  margin-bottom: 3px;
+  color: var(--blush-deep);
+  font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.stats-strip span {
+  max-width: 150px;
+  color: var(--muted);
+  font-size: .55rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* =========================
+   About
+   ========================= */
+
+.about-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: 180px 1fr;
+  gap: clamp(46px, 6vw, 90px);
+}
+
+.about-main h2 {
+  font-size: clamp(2.7rem, 4vw, 4.2rem);
+}
+
+.about-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.profile-facts {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 60px auto 0;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.profile-facts > div {
+  padding: 20px 18px 0 0;
+}
+
+.profile-facts span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blush-deep);
+  font-size: .52rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.profile-facts strong,
+.profile-facts a {
+  display: block;
+  font-size: .74rem;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   What I Do
+   ========================= */
+
+.what-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: 360px 1fr;
+  gap: clamp(48px, 6vw, 88px);
+}
+
+.service-visual {
+  display: grid;
+  align-content: start;
+}
+
+.stack-image {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  background: var(--base);
+}
+
+.stack-image + .stack-image {
+  min-height: 160px;
+  border-top: 6px solid var(--bg);
+}
+
+.stack-image img {
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+}
+
+.stack-image span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(62,55,54,.22);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 38px;
+}
+
+.service-list article {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-list h3 {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+
+.service-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+/* =========================
+   Support cards
+   ========================= */
+
+.support-heading {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: 180px 1fr;
+  gap: clamp(46px, 6vw, 90px);
+  align-items: start;
+}
+
+.support-heading h2 {
+  font-size: clamp(2.6rem, 4.2vw, 4.5rem);
+}
+
+.support-grid {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 28px auto 0;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.support-card {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--base);
+}
+
+.support-card img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s var(--ease);
+}
+
+.support-card:hover img {
+  transform: scale(1.035);
+}
+
+.support-card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(to top, rgba(48,40,39,.55), transparent 58%);
+}
+
+.support-overlay {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 15px;
+  left: 14px;
+  color: white;
+}
+
+.support-overlay span {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.support-overlay small {
+  font-size: .52rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   Giant marquee
+   ========================= */
+
+.type-marquee {
+  overflow: hidden;
+  padding: 28px 0 36px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--base);
+}
+
+.type-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 22px;
+  animation: scrollType 34s linear infinite;
+}
+
+.type-marquee span {
+  color: var(--ink);
+  font-size: clamp(4rem, 9.2vw, 8.6rem);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: .9;
+  white-space: nowrap;
+}
+
+.type-marquee .stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--blush-deep);
+}
+
+@keyframes scrollType {
+  to { transform: translateX(-36%); }
+}
+
+/* =========================
+   Experience
+   ========================= */
+
+.experience-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: 330px 1fr;
+  gap: clamp(52px, 7vw, 105px);
+}
+
+.experience-title h2 {
+  font-size: clamp(2.1rem, 3.4vw, 3.5rem);
+}
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.job {
+  display: grid;
+  grid-template-columns: .32fr 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.job-meta {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.job-meta span {
+  color: var(--blush-deep);
+  font-size: .55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.job-meta small {
+  color: var(--muted);
+  font-size: .56rem;
+}
+
+.job h3 {
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.job p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+.skills-band {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 52px auto 0;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.skills-band span {
+  min-height: 78px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .59rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* =========================
+   Credentials
+   ========================= */
+
+.credentials-section {
+  padding-top: 58px;
+}
+
+.credential-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  grid-template-columns: 180px 1fr;
+  gap: clamp(46px, 6vw, 90px);
+}
+
+.credential-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.credential-list article {
+  min-height: 135px;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.credential-list article span {
+  color: var(--blush-deep);
+  font-size: .52rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.credential-list h3 {
+  margin: 10px 0 6px;
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.credential-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .65rem;
+}
+
+/* =========================
+   Contact
+   ========================= */
+
+.contact-section {
+  padding: 86px 0 54px;
+  background: var(--base);
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: .7fr 1fr;
+  gap: 70px;
+  align-items: end;
+}
+
+.social-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--muted);
+  font-size: .6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.contact-cta {
+  text-align: right;
+}
+
+.contact-cta p {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+.contact-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--blush-deep);
+  font-size: clamp(3.1rem, 6.7vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: .9;
+}
+
+.contact-cta a:hover {
+  color: var(--ink);
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+.footer {
+  padding: 18px 0 28px;
+  background: var(--base);
+}
+
+.footer .page-shell {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: .55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.footer p { margin: 0; }
+
+/* =========================
+   Motion
+   ========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .7s var(--ease),
+    transform .7s var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nathan-style vertical scroll-to-top rail */
+.scroll-top-rail {
+  position: fixed;
+  z-index: 920;
+  left: 16px;
+  top: 50%;
+  display: flex;
+  width: 20px;
+  min-height: 128px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: .72;
+  transition:
+    color .25s ease,
+    opacity .25s ease;
+}
+
+.scroll-top-rail:hover,
+.scroll-top-rail:focus-visible {
+  color: var(--blush-deep);
+  opacity: 1;
+}
+
+.scroll-top-rail span {
+  display: block;
+  font-size: .48rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.scroll-top-rail i {
+  display: block;
+  width: 1px;
+  height: 58px;
+  background: currentColor;
+  opacity: .72;
+}
+
+.scroll-top-rail::after {
+  content: "↑";
+  font-size: .6rem;
+  line-height: 1;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 980px) {
+  .mega-word {
+    font-size: clamp(6.8rem, 21vw, 12rem);
+  }
+
+  .desktop-nav {
+    gap: 18px;
+  }
+
+  .contact-inner {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(calc(100% - 30px), var(--max));
+  }
+
+  .mega-word {
+    padding-top: 18px;
+    font-size: clamp(4.9rem, 24vw, 8.5rem);
+  }
+
+  .nav-row {
+    min-height: 58px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .mini-brand,
+  .menu-button {
+    display: block;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: grid;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: .35s var(--ease);
+  }
+
+  .mobile-nav.open {
+    max-height: 430px;
+    opacity: 1;
+  }
+
+  .mobile-nav a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .side-index {
+    display: none;
+  }
+
+  .section-block {
+    padding: 68px 0;
+  }
+
+  .hero-layout,
+  .about-layout,
+  .what-layout,
+  .support-heading,
+  .experience-layout,
+  .credential-layout {
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-layout {
+    gap: 34px;
+  }
+
+  .hero-photo {
+    max-width: 520px;
+  }
+
+  .stats-strip,
+  .profile-facts,
+  .support-grid,
+  .skills-band {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .stats-strip,
+  .profile-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-strip > div:nth-child(2),
+  .profile-facts > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .about-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-card {
+    min-height: 340px;
+  }
+
+  .experience-layout {
+    gap: 26px;
+  }
+
+  .skills-band {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cta {
+    text-align: left;
+  }
+
+  .credential-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .mega-word {
+    font-size: 4.35rem;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  .stats-strip,
+  .profile-facts,
+  .service-list,
+  .skills-band,
+  .credential-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-strip > div,
+  .profile-facts > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stats-strip > div:last-child,
+  .profile-facts > div:last-child {
+    border-bottom: 0;
+  }
+
+  .support-card {
+    min-height: 280px;
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .contact-cta a {
+    font-size: 3rem;
+  }
+
+  .footer .page-shell {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Reference-width refinement */
+@media (min-width: 761px) {
+  main .page-shell:not(.header-shell) {
+    width: min(calc(100% - 80px), 1320px);
+  }
+}
+
+@media (max-width: 760px) {
+  .scroll-top-rail {
+    display: none;
+  }
+
+  main .page-shell:not(.header-shell) {
+    width: min(calc(100% - 30px), 1320px);
+  }
+}
+
+
+@media (max-width: 760px) {
+  .header-shell,
+  main .page-shell:not(.header-shell),
+  .footer .page-shell,
+  .contact-section .page-shell {
+    width: min(calc(100% - 28px), var(--template-width));
+  }
+}
+
+
+/* Exact Nathan-style full-width menu distribution */
+.desktop-nav a {
+  display: block;
+  width: 100%;
+  padding: 25px 0 24px;
+  text-align: center;
+}
+
+.desktop-nav a:first-child {
+  text-align: left;
+}
+
+.desktop-nav a:last-child {
+  text-align: right;
+}
+
+.desktop-nav a::after {
+  bottom: 14px;
+}
+
+.desktop-nav a:first-child::after {
+  right: auto;
+  width: 28px;
+}
+
+.desktop-nav a:last-child::after {
+  right: 0;
+  left: auto;
+  width: 28px;
+}
+
+.desktop-nav a:first-child:hover::after,
+.desktop-nav a:first-child.active::after,
+.desktop-nav a:last-child:hover::after,
+.desktop-nav a:last-child.active::after {
+  transform: scaleX(1);
+}
+
+
+
+
+/* =========================================================
+   FINAL WIDTH SYSTEM
+   Header wordmark + menu = full viewport width.
+   Main body content = centered 1320px maximum.
+   ========================================================= */
+
+.topbar,
+.header-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.header-shell .mega-word,
+.header-shell .nav-row {
+  width: 100vw;
+  max-width: none;
+}
+
+main .page-shell:not(.header-shell),
+.contact-section .page-shell,
+.footer .page-shell {
+  width: min(calc(100% - 80px), 1320px);
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Edge-to-edge menu distribution */
+.desktop-nav a {
+  display: block;
+  width: 100%;
+  padding: 25px 0 24px;
+  text-align: center;
+}
+
+.desktop-nav a:first-child {
+  text-align: left;
+}
+
+.desktop-nav a:last-child {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .header-shell {
+    width: 100%;
+    max-width: none;
+  }
+
+  .mega-word,
+  .nav-row {
+    width: 100vw;
+  }
+
+  .nav-row {
+    padding-inline: 14px;
+  }
+
+  main .page-shell:not(.header-shell),
+  .contact-section .page-shell,
+  .footer .page-shell {
+    width: min(calc(100% - 30px), 1320px);
+  }
+
+  .mobile-nav {
+    width: 100vw;
+    padding-inline: 14px;
+  }
+}
+
+
+/* =========================================================
+   FINAL MENU SETTINGS
+   Menu only: compact left alignment, no row borders.
+   ========================================================= */
+@media (min-width: 761px) {
+  .topbar .nav-row {
+    justify-content: flex-start;
+    border: 0 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  .topbar .nav-row .desktop-nav {
+    display: flex !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: none !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+  }
+
+  .topbar .desktop-nav a,
+  .topbar .desktop-nav a:first-child,
+  .topbar .desktop-nav a:last-child {
+    display: inline-block;
+    width: auto;
+    padding: 25px 0 24px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .topbar .desktop-nav a::after,
+  .topbar .desktop-nav a:first-child::after,
+  .topbar .desktop-nav a:last-child::after {
+    right: 0;
+    bottom: 14px;
+    left: 0;
+    width: auto;
+  }
+}
+
+
+/* Side section counters removed */
+.side-index {
+  display: none !important;
+}
+
+
+/* Custom JavaScript controls anchor-scroll speed */
+html {
+  scroll-behavior: auto !important;
+}
+
+
+/* Anchor motion is controlled entirely by script.js */
+html,
+body {
+  scroll-behavior: auto !important;
+}
+
+
+/* Real hero/banner portrait */
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+/* Desktop menu size adjustment */
+@media (min-width: 761px) {
+  .desktop-nav a {
+    font-size: 16px !important;
+  }
+}
+
+
+/* Desktop menu polish */
+@media (min-width: 761px) {
+  .desktop-nav a {
+    font-size: 22px !important;
+  }
+
+  .nav-row {
+    margin-top: 18px;
+  }
+}
+
+
+/* Button scramble text wrappers preserve the current layout */
+.scramble-button-text {
+  display: inline-block;
+}
+
+.outline-button .button-icon,
+.contact-cta .button-icon {
+  flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   VIEWPORT-TRIGGERED ENTRANCE ANIMATIONS
+   Elements animate only when they enter the visible viewport.
+   ========================================================= */
+
+.viewport-reveal {
+  opacity: 0;
+  transition-property: opacity, transform !important;
+  transition-duration: 900ms !important;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+  transition-delay: 0ms;
+  will-change: opacity, transform;
+}
+
+.viewport-reveal.from-top {
+  transform: translate3d(0, -90px, 0);
+}
+
+.viewport-reveal.from-bottom {
+  transform: translate3d(0, 72px, 0);
+}
+
+.viewport-reveal.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Header sequence. It activates when the header is actually visible. */
+.mega-word.viewport-reveal {
+  transition-duration: 1000ms !important;
+  transition-delay: 40ms;
+}
+
+.nav-row.viewport-reveal {
+  transition-duration: 950ms !important;
+  transition-delay: 150ms;
+}
+
+/* Hero sequence: one item follows the next. */
+.hero-step-1 {
+  transition-delay: 80ms;
+}
+
+.hero-step-2 {
+  transition-delay: 220ms;
+}
+
+.hero-step-3 {
+  transition-delay: 360ms;
+}
+
+.hero-step-4 {
+  transition-delay: 500ms;
+}
+
+.hero-step-5 {
+  transition-duration: 1050ms !important;
+  transition-delay: 640ms;
+}
+
+/* Existing lower-page reveal elements are also viewport-based. */
+.reveal {
+  transition-duration: 800ms !important;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+}
+
+/*
+   Preserve the explicitly requested animation even on systems that report
+   reduced-motion, because the earlier site-wide rule otherwise makes every
+   transition effectively instantaneous.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .viewport-reveal {
+    transition-duration: 900ms !important;
+  }
+
+  .mega-word.viewport-reveal {
+    transition-duration: 1000ms !important;
+  }
+
+  .nav-row.viewport-reveal {
+    transition-duration: 950ms !important;
+  }
+
+  .hero-step-5 {
+    transition-duration: 1050ms !important;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition-duration: 800ms !important;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Scroll-to-top rail text size */
+.scroll-top-rail .scramble-button-text {
+  font-size: 12px !important;
+}
+
+
+/* Make Scroll to top more prominent */
+.scroll-top-rail .scramble-button-text {
+  font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   STATS + ABOUT VIEWPORT STAGGER
+   ========================================================= */
+
+/* Stats enter from the right */
+.viewport-reveal.from-right {
+  transform: translate3d(90px, 0, 0);
+}
+
+.viewport-reveal.from-right.in-view {
+  transform: translate3d(0, 0, 0);
+}
+
+.stat-step-1 {
+  transition-delay: 80ms;
+}
+
+.stat-step-2 {
+  transition-delay: 220ms;
+}
+
+.stat-step-3 {
+  transition-delay: 360ms;
+}
+
+.stat-step-4 {
+  transition-delay: 500ms;
+}
+
+/* About Me enters from the bottom, one piece at a time */
+.about-step-1 {
+  transition-delay: 80ms;
+}
+
+.about-step-2 {
+  transition-delay: 200ms;
+}
+
+.about-step-3 {
+  transition-delay: 320ms;
+}
+
+.about-step-4 {
+  transition-delay: 440ms;
+}
+
+.about-step-5 {
+  transition-delay: 560ms;
+}
+
+.about-step-6 {
+  transition-delay: 680ms;
+}
+
+.about-step-7 {
+  transition-delay: 800ms;
+}
+
+.about-step-8 {
+  transition-delay: 920ms;
+}
+
+
+/* Bring About Me slightly closer to the stats section above */
+#about {
+  padding-top: 64px;
+}
+
+@media (max-width: 760px) {
+  #about {
+    padding-top: 44px;
+  }
+}
+
+
+
+
+
+
+/* =========================================================
+   WHAT I DO — SINGLE IMAGE CARD
+   The uploaded office image is used only inside the left card.
+   ========================================================= */
+#services {
+  background-image: none !important;
+}
+
+#services .service-visual {
+  display: block;
+}
+
+#services .single-what-card {
+  position: relative;
+  min-height: 356px;
+  width: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(62, 55, 54, 0.24), rgba(62, 55, 54, 0.24)),
+    url("assets/what-i-do-bg.jpg") center 38% / cover no-repeat;
+}
+
+#services .single-what-card span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Prevent the old stacked-card separator behavior */
+#services .single-what-card + .stack-image {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  #services .single-what-card {
+    min-height: 320px;
+    background-position: center 34%;
+  }
+}
+
+
+/* =========================================================
+   WHAT I DO — DIRECTIONAL VIEWPORT STAGGER
+   Image card enters from left; services enter from right,
+   one at a time.
+   ========================================================= */
+
+.viewport-reveal.from-left {
+  transform: translate3d(-100px, 0, 0);
+}
+
+.viewport-reveal.from-left.in-view {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Let the image card establish the section first */
+#services .what-visual-step {
+  transition-duration: 1000ms !important;
+  transition-delay: 60ms;
+}
+
+/* Right-side service items follow individually */
+#services .what-service-step-1 {
+  transition-delay: 180ms;
+}
+
+#services .what-service-step-2 {
+  transition-delay: 320ms;
+}
+
+#services .what-service-step-3 {
+  transition-delay: 460ms;
+}
+
+#services .what-service-step-4 {
+  transition-delay: 600ms;
+}
+
+#services .what-service-step-5 {
+  transition-delay: 740ms;
+}
+
+#services .what-service-step-6 {
+  transition-delay: 880ms;
+}
+
+/* Keep each service card's final grid placement unchanged */
+#services .service-list article.viewport-reveal {
+  width: 100%;
+}
+
+
+/* =========================================================
+   SLOWER VIEWPORT SLIDE ANIMATIONS
+   ========================================================= */
+
+/* Slow down the general viewport reveal motion */
+.viewport-reveal {
+  transition-duration: 1400ms !important;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+}
+
+/* Header */
+.mega-word.viewport-reveal {
+  transition-duration: 1500ms !important;
+}
+
+.nav-row.viewport-reveal {
+  transition-duration: 1450ms !important;
+}
+
+/* Hero sequence */
+.hero-step-1 {
+  transition-delay: 120ms;
+}
+
+.hero-step-2 {
+  transition-delay: 340ms;
+}
+
+.hero-step-3 {
+  transition-delay: 560ms;
+}
+
+.hero-step-4 {
+  transition-delay: 780ms;
+}
+
+.hero-step-5 {
+  transition-duration: 1600ms !important;
+  transition-delay: 1000ms;
+}
+
+/* Stats sequence */
+.stat-step-1 {
+  transition-delay: 120ms;
+}
+
+.stat-step-2 {
+  transition-delay: 360ms;
+}
+
+.stat-step-3 {
+  transition-delay: 600ms;
+}
+
+.stat-step-4 {
+  transition-delay: 840ms;
+}
+
+/* About Me sequence */
+.about-step-1 {
+  transition-delay: 120ms;
+}
+
+.about-step-2 {
+  transition-delay: 320ms;
+}
+
+.about-step-3 {
+  transition-delay: 520ms;
+}
+
+.about-step-4 {
+  transition-delay: 720ms;
+}
+
+.about-step-5 {
+  transition-delay: 920ms;
+}
+
+.about-step-6 {
+  transition-delay: 1120ms;
+}
+
+.about-step-7 {
+  transition-delay: 1320ms;
+}
+
+.about-step-8 {
+  transition-delay: 1520ms;
+}
+
+/* What I Do image card */
+#services .what-visual-step {
+  transition-duration: 1600ms !important;
+  transition-delay: 100ms;
+}
+
+/* What I Do service items */
+#services .what-service-step-1 {
+  transition-delay: 320ms;
+}
+
+#services .what-service-step-2 {
+  transition-delay: 560ms;
+}
+
+#services .what-service-step-3 {
+  transition-delay: 800ms;
+}
+
+#services .what-service-step-4 {
+  transition-delay: 1040ms;
+}
+
+#services .what-service-step-5 {
+  transition-delay: 1280ms;
+}
+
+#services .what-service-step-6 {
+  transition-delay: 1520ms;
+}
+
+/* Existing generic lower-section reveals */
+.reveal {
+  transition-duration: 1300ms !important;
+}
+
+
+/* =========================================================
+   ABOUT ME — DIRECTION POLISH
+   Eyebrow enters from left.
+   Main title enters from right.
+   Remaining About content keeps existing bottom-up motion.
+   ========================================================= */
+
+#about .about-step-1 {
+  transform: translate3d(-90px, 0, 0) !important;
+}
+
+#about .about-step-1.in-view {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+#about .about-step-2 {
+  transform: translate3d(90px, 0, 0) !important;
+}
+
+#about .about-step-2.in-view {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+
+/* =========================================================
+   SUPPORT — DIRECTIONAL VIEWPORT STAGGER
+   Eyebrow from left, title from right, cards from bottom.
+   ========================================================= */
+
+#support .support-step-1 {
+  transition-delay: 120ms;
+}
+
+#support .support-step-2 {
+  transition-delay: 360ms;
+}
+
+#support .support-card-step-1 {
+  transition-delay: 620ms;
+}
+
+#support .support-card-step-2 {
+  transition-delay: 900ms;
+}
+
+#support .support-card-step-3 {
+  transition-delay: 1180ms;
+}
+
+
+/* =========================================================
+   CORE SERVICES — SEAMLESS LOOPING MARQUEE
+   ========================================================= */
+.type-marquee {
+  overflow: hidden;
+}
+
+.type-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: seamlessCoreMarquee 18s linear infinite !important;
+  will-change: transform;
+}
+
+.type-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.type-marquee-group span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@keyframes seamlessCoreMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   EMPLOYMENT HISTORY — VIEWPORT STAGGER
+   Eyebrow + heading from left, followed by jobs from right.
+   ========================================================= */
+
+#experience .employment-heading-step-1 {
+  transition-duration: 1400ms !important;
+  transition-delay: 120ms;
+}
+
+#experience .employment-heading-step-2 {
+  transition-duration: 1400ms !important;
+  transition-delay: 420ms;
+}
+
+#experience .employment-job-step-1 {
+  transition-duration: 1400ms !important;
+  transition-delay: 300ms;
+}
+
+#experience .employment-job-step-2 {
+  transition-duration: 1400ms !important;
+  transition-delay: 600ms;
+}
+
+#experience .employment-job-step-3 {
+  transition-duration: 1400ms !important;
+  transition-delay: 900ms;
+}
+
+#experience .employment-job-step-4 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1200ms;
+}
+
+#experience .employment-job-step-5 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1500ms;
+}
+
+
+/* =========================================================
+   EDUCATION & CERTIFICATES — VIEWPORT STAGGER
+   Eyebrow from left, cards from right one at a time.
+   ========================================================= */
+
+.credentials-section .education-heading-step {
+  transition-duration: 1400ms !important;
+  transition-delay: 120ms;
+}
+
+.credentials-section .education-card-step-1 {
+  transition-duration: 1400ms !important;
+  transition-delay: 300ms;
+}
+
+.credentials-section .education-card-step-2 {
+  transition-duration: 1400ms !important;
+  transition-delay: 560ms;
+}
+
+.credentials-section .education-card-step-3 {
+  transition-duration: 1400ms !important;
+  transition-delay: 820ms;
+}
+
+.credentials-section .education-card-step-4 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1080ms;
+}
+
+.credentials-section .education-card-step-5 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1340ms;
+}
+
+.credentials-section .education-card-step-6 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1600ms;
+}
+
+.credentials-section .education-card-step-7 {
+  transition-duration: 1400ms !important;
+  transition-delay: 1860ms;
+}
+
+.credentials-section .education-card-step-8 {
+  transition-duration: 1400ms !important;
+  transition-delay: 2120ms;
+}
+
+
+/* =========================================================
+   FOOTER — FULL WIDTH
+   Background/border spans edge to edge.
+   Inner content remains aligned with the site container.
+   ========================================================= */
+footer,
+.site-footer {
+  width: 100%;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+footer .page-shell,
+.site-footer .page-shell {
+  width: min(calc(100% - 54px), var(--max));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* =========================================================
+   FOOTER — TRUE FULL WIDTH
+   Both the footer background AND its inner content span
+   the viewport. This overrides all earlier page-shell caps.
+   ========================================================= */
+.footer {
+  position: relative;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
+
+.footer .page-shell {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+}
+
+@media (max-width: 760px) {
+  .footer .page-shell {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+
+/* =========================================================
+   CONTACT / LET'S TALK — TRUE FULL WIDTH
+   ========================================================= */
+.contact-section {
+  position: relative;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
+
+.contact-section .contact-inner,
+main .contact-section .contact-inner.page-shell {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+}
+
+@media (max-width: 760px) {
+  .contact-section .contact-inner,
+  main .contact-section .contact-inner.page-shell {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+
+/* Contact links: EMAIL / PHONE / PAKNAAN, MANDAUE CITY */
+.contact-section .social-footer a,
+.contact-section .social-footer span {
+  font-size: 18px !important;
+}
+
+
+/* Contact links: EMAIL / PHONE / PAKNAAN, MANDAUE CITY */
+.contact-section .social-footer a,
+.contact-section .social-footer span {
+  font-size: 22px !important;
+}
+
+
+/* =========================================================
+   HEADER WORDMARK — MATCH FOOTER WIDTH
+   ABIGAIL uses the same edge inset as the full-width footer.
+   ========================================================= */
+.mega-word {
+  width: calc(100vw - 80px) !important;
+  margin-left: 40px !important;
+  margin-right: 40px !important;
+}
+
+@media (max-width: 760px) {
+  .mega-word {
+    width: calc(100vw - 40px) !important;
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+}
+
+
+/* =========================================================
+   HEADER WORDMARK — A TOUCHES LEFT EDGE
+   Keep the right-side breathing room only.
+   ========================================================= */
+.mega-word {
+  width: calc(100vw - 40px) !important;
+  margin-left: 0 !important;
+  margin-right: 40px !important;
+}
+
+@media (max-width: 760px) {
+  .mega-word {
+    width: calc(100vw - 20px) !important;
+    margin-left: 0 !important;
+    margin-right: 20px !important;
+  }
+}
+
+
+/* =========================================================
+   ABIGAIL WORDMARK — PREVENT BOTTOM GLYPH CLIPPING
+   Keeps the A on the left edge and preserves current width.
+   ========================================================= */
+.mega-word {
+  line-height: 0.84 !important;
+  padding-bottom: clamp(8px, 0.8vw, 14px) !important;
+}
+
+.mega-word-inner {
+  line-height: 0.84 !important;
+}
+
+
+/* =========================================================
+   SCROLL TO TOP — NATHAN-STYLE PROGRESS RAIL
+   The vertical line fills as the page is scrolled.
+   ========================================================= */
+.scroll-top-rail {
+  --scroll-progress: 0;
+}
+
+/* Base / unfilled track */
+.scroll-top-rail i {
+  position: relative;
+  display: block;
+  width: 2px !important;
+  height: 64px !important;
+  overflow: hidden;
+  background: rgba(62, 55, 54, 0.20) !important;
+  opacity: 1 !important;
+}
+
+/* Filled progress portion */
+.scroll-top-rail i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--blush-deep);
+  transform: scaleY(var(--scroll-progress));
+  transform-origin: bottom center;
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+/* Make the rail slightly stronger once scrolling has begun */
+.scroll-top-rail.has-scroll-progress {
+  opacity: 1;
+}
+
+
+/* Scroll progress direction: top to bottom */
+.scroll-top-rail i::after {
+  transform-origin: top center !important;
+}
+
+
+/* =========================================================
+   EDUCATION & CERTIFICATES — INDIVIDUAL CARDS
+   Remove the connected grid-line effect so every item reads
+   as its own box while sliding in from the right.
+   ========================================================= */
+.credentials-section .credential-list {
+  border-top: 0 !important;
+  border-left: 0 !important;
+  gap: 14px !important;
+}
+
+.credentials-section .credential-list article {
+  min-height: 135px;
+  border: 1px solid var(--line) !important;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Keep each box independent while it moves */
+.credentials-section .credential-list article.viewport-reveal {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 520px) {
+  .credentials-section .credential-list {
+    gap: 12px !important;
+  }
+}
+
+
+/* Education & Certificates cards: remove white/translucent fill */
+.credentials-section .credential-list article {
+  background: transparent !important;
+}

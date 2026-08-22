@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1050">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfd7d3"/><stop offset="1" stop-color="#ecd6d1"/></linearGradient></defs>
+<rect width="900" height="1050" fill="url(#g)"/>
+<circle cx="450" cy="420" r="150" fill="#f8f3f1" opacity=".9"/>
+<path d="M165 970c35-245 155-355 285-355s250 110 285 355" fill="#f8f3f1" opacity=".9"/>
+<text x="450" y="880" text-anchor="middle" font-family="Arial" font-size="32" fill="#786d6a">ADD ABIGAIL'S REAL PHOTO</text>
+<text x="450" y="925" text-anchor="middle" font-family="Arial" font-size="22" fill="#786d6a">assets/abigail-hero.jpg</text>
+</svg>
