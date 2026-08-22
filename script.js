@@ -6,6 +6,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = [...document.querySelectorAll(".desktop-nav a")];
   const year = document.querySelector("#year");
 
+  const topbar = document.querySelector(".topbar");
+  const navRow = document.querySelector(".nav-row");
+  let mobileStickyStart = 0;
+  let mobileStickyFrame = null;
+
+  const isCompactNav = () => window.matchMedia("(max-width: 960px)").matches;
+
+  const updateMobileStickyMenu = () => {
+    if (!topbar || !navRow) return;
+
+    if (!isCompactNav()) {
+      topbar.classList.remove("mobile-sticky-active");
+      return;
+    }
+
+    const shouldStick = window.pageYOffset >= mobileStickyStart;
+    topbar.classList.toggle("mobile-sticky-active", shouldStick);
+  };
+
+  const refreshMobileStickyMetrics = () => {
+    if (!topbar || !navRow) return;
+
+    // Measure from the row's natural, non-fixed position.
+    topbar.classList.remove("mobile-sticky-active");
+
+    // Use layout offsets rather than getBoundingClientRect() for the sticky
+    // threshold. The header has an entrance transform, and transformed
+    // coordinates would make the menu become sticky too early.
+    let naturalTop = 0;
+    let offsetNode = navRow;
+    while (offsetNode) {
+      naturalTop += offsetNode.offsetTop || 0;
+      offsetNode = offsetNode.offsetParent;
+    }
+
+    const rowHeight = navRow.offsetHeight || navRow.getBoundingClientRect().height;
+    mobileStickyStart = naturalTop;
+    topbar.style.setProperty("--mobile-sticky-height", `${rowHeight}px`);
+
+    updateMobileStickyMenu();
+  };
+
+  const requestMobileStickyUpdate = () => {
+    if (mobileStickyFrame !== null) return;
+    mobileStickyFrame = requestAnimationFrame(() => {
+      updateMobileStickyMenu();
+      mobileStickyFrame = null;
+    });
+  };
+
   // Image fallbacks
   document.querySelectorAll(".smart-image").forEach((image) => {
     image.addEventListener("error", () => {
@@ -32,26 +82,78 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Keep the responsive navigation state clean when the viewport changes.
+  const closeMobileMenu = () => {
+    menuButton?.setAttribute("aria-expanded", "false");
+    mobileNav?.classList.remove("open");
+    document.body.classList.remove("menu-open");
+  };
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 960) closeMobileMenu();
+      refreshMobileStickyMetrics();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("scroll", requestMobileStickyUpdate, { passive: true });
+
+  // Measure after first layout and again after web fonts settle because the
+  // ABIGAIL wordmark determines where the mobile menu begins naturally.
+  requestAnimationFrame(refreshMobileStickyMetrics);
+  document.fonts?.ready?.then(refreshMobileStickyMetrics);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+
   // Reveal animation
-  const revealElements = document.querySelectorAll(".reveal, .viewport-reveal");
+  // Header elements use a direct page-load trigger instead of IntersectionObserver.
+  // On narrow screens the .from-top starting transform can place ABIGAIL fully above
+  // the viewport, which means IntersectionObserver never sees it and it stays hidden.
+  const revealElements = [...document.querySelectorAll(".reveal, .viewport-reveal")];
+  const headerRevealElements = [...document.querySelectorAll(
+    ".topbar .mega-word.viewport-reveal, .topbar .nav-row.viewport-reveal"
+  )];
+  const observedRevealElements = revealElements.filter(
+    (element) => !headerRevealElements.includes(element)
+  );
 
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
-    );
+  revealElements.forEach((element) => element.classList.remove("in-view"));
 
-    revealElements.forEach((element) => revealObserver.observe(element));
-  } else {
-    revealElements.forEach((element) => element.classList.add("in-view"));
-  }
+  const startRevealObserver = () => {
+    // Always bring the header into view after its initial off-canvas state has painted.
+    // The CSS transition/delay still controls the original desktop-style animation.
+    headerRevealElements.forEach((element) => element.classList.add("in-view"));
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              requestAnimationFrame(() => {
+                entry.target.classList.add("in-view");
+              });
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+      );
+
+      observedRevealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      observedRevealElements.forEach((element, index) => {
+        window.setTimeout(() => element.classList.add("in-view"), index * 35);
+      });
+    }
+  };
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(startRevealObserver);
+  });
 
   // Active nav
   const targets = navLinks
@@ -201,6 +303,8 @@ document.addEventListener("DOMContentLoaded", () => {
       : 1 - Math.pow(-2 * t + 2, 4) / 2;
 
   function animatePageScroll(targetY, duration = 1500) {
+    // Keep the same deliberate smooth-scroll timing on desktop, tablet,
+    // and mobile. This is intentionally not disabled by viewport size.
     if (activeScrollFrame) {
       cancelAnimationFrame(activeScrollFrame);
       activeScrollFrame = null;
@@ -217,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function frame(now) {
       const elapsed = now - startedAt;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress = duration <= 0 ? 1 : Math.min(elapsed / duration, 1);
       const eased = easeInOutQuart(progress);
 
       window.scrollTo({
@@ -237,6 +341,23 @@ document.addEventListener("DOMContentLoaded", () => {
     activeScrollFrame = requestAnimationFrame(frame);
   }
 
+  // Let the visitor take control immediately if they manually scroll
+  // while an animated anchor movement is running.
+  const cancelAnimatedScroll = () => {
+    if (activeScrollFrame) {
+      cancelAnimationFrame(activeScrollFrame);
+      activeScrollFrame = null;
+    }
+  };
+
+  window.addEventListener("wheel", cancelAnimatedScroll, { passive: true });
+  window.addEventListener("touchstart", cancelAnimatedScroll, { passive: true });
+  window.addEventListener("keydown", (event) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+      cancelAnimatedScroll();
+    }
+  });
+
   // Capture phase prevents the browser's native anchor jump first.
   document.addEventListener(
     "click",
@@ -253,23 +374,47 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       event.stopPropagation();
 
+      const menuWasOpen = mobileNav?.classList.contains("open") ?? false;
+      const stickyWasActive = topbar?.classList.contains("mobile-sticky-active") ?? false;
+
       menuButton?.setAttribute("aria-expanded", "false");
       mobileNav?.classList.remove("open");
       document.body.classList.remove("menu-open");
 
-      const targetY =
-        href === "#home"
-          ? 0
-          : target.getBoundingClientRect().top + window.pageYOffset;
+      const runAnchorScroll = () => {
+        // Re-evaluate the sticky state after the mobile menu has collapsed.
+        updateMobileStickyMenu();
 
-      // Intentionally animate every time so the movement is visibly slow.
-      animatePageScroll(targetY, 1500);
+        const stickyOffset =
+          isCompactNav() && navRow
+            ? navRow.getBoundingClientRect().height
+            : 0;
 
-      // Update only the hash without invoking native scrolling.
-      try {
-        history.replaceState(null, "", href);
-      } catch (_) {
-        // Safe fallback for local file previews.
+        const targetY =
+          href === "#home"
+            ? 0
+            : target.getBoundingClientRect().top + window.pageYOffset - stickyOffset;
+
+        // Intentionally animate every time so the movement is visibly slow.
+        animatePageScroll(targetY, 1500);
+
+        // Update only the hash without invoking native scrolling.
+        try {
+          history.replaceState(null, "", href);
+        } catch (_) {
+          // Safe fallback for local file previews.
+        }
+      };
+
+      // At the top of the page the open mobile dropdown is still in normal
+      // document flow. Wait for its close transition before measuring the
+      // section, otherwise the destination is pushed too far down. When the
+      // menu is already sticky, the dropdown is fixed and does not affect
+      // document layout, so scrolling can start immediately.
+      if (isCompactNav() && menuWasOpen && !stickyWasActive) {
+        window.setTimeout(runAnchorScroll, 370);
+      } else {
+        requestAnimationFrame(runAnchorScroll);
       }
     },
     true
