@@ -387,7 +387,13 @@ h3 {
 .profile-facts strong,
 .profile-facts a {
   display: block;
+  color: var(--ink);
+  font-family: "Manrope", Arial, sans-serif;
   font-size: .74rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 
@@ -2134,4 +2140,647 @@ main .contact-section .contact-inner.page-shell {
 /* Education & Certificates cards: remove white/translucent fill */
 .credentials-section .credential-list article {
   background: transparent !important;
+}
+
+/* =========================================================
+   RESPONSIVE STABILIZATION LAYER
+   Phones, tablets, small laptops, and narrow desktop windows
+   ========================================================= */
+
+/* Prevent grid/flex children and long content from forcing overflow. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+header,
+footer,
+section,
+.page-shell,
+.hero-layout,
+.about-layout,
+.what-layout,
+.support-heading,
+.support-grid,
+.experience-layout,
+.credential-layout,
+.contact-inner,
+.hero-copy,
+.hero-photo,
+.about-main,
+.service-visual,
+.service-list,
+.experience-title,
+.experience-list,
+.credential-list {
+  min-width: 0;
+}
+
+img,
+video,
+svg,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+a,
+span,
+strong,
+small {
+  overflow-wrap: break-word;
+}
+
+/* Use percentage width instead of 100vw so desktop scrollbars do not create
+   a few pixels of horizontal overflow on Windows browsers. */
+.header-shell .nav-row {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.mega-word {
+  width: calc(100% - 40px) !important;
+  max-width: calc(100% - 40px) !important;
+}
+
+.footer,
+.contact-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Fluid content gutters. */
+main .page-shell:not(.header-shell) {
+  width: min(calc(100% - clamp(32px, 6vw, 80px)), 1320px);
+}
+
+/* -------------------------
+   Small laptop / tablet landscape
+   ------------------------- */
+@media (max-width: 1180px) {
+  .section-block {
+    padding-block: clamp(72px, 8vw, 96px);
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, .95fr) minmax(340px, 1.05fr);
+    gap: clamp(38px, 5vw, 64px);
+  }
+
+  .about-layout,
+  .support-heading,
+  .credential-layout {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  .what-layout {
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: clamp(34px, 4vw, 56px);
+  }
+
+  .experience-layout {
+    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 64px);
+  }
+
+  .topbar .nav-row .desktop-nav {
+    gap: clamp(16px, 2vw, 24px) !important;
+  }
+
+  .topbar .desktop-nav a {
+    font-size: clamp(12px, 1.25vw, 15px) !important;
+    letter-spacing: .035em;
+  }
+
+  .contact-section .social-footer a,
+  .contact-section .social-footer span {
+    font-size: clamp(15px, 1.6vw, 18px) !important;
+  }
+}
+
+/* Switch to the compact navigation before the desktop menu gets cramped. */
+@media (max-width: 960px) {
+  .header-shell {
+    width: 100%;
+    max-width: none;
+  }
+
+  .mega-word {
+    width: calc(100% - 20px) !important;
+    max-width: calc(100% - 20px) !important;
+    margin-right: 20px !important;
+  }
+
+  .nav-row {
+    width: 100% !important;
+    min-height: 60px;
+    margin-top: 8px;
+    padding-inline: clamp(16px, 3vw, 28px);
+    justify-content: space-between !important;
+    border-top: 1px solid var(--line) !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+
+  .mini-brand,
+  .menu-button {
+    display: block !important;
+  }
+
+  .menu-button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-nav {
+    display: grid;
+    width: 100% !important;
+    max-height: 0;
+    padding-inline: clamp(16px, 3vw, 28px);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height .35s var(--ease), opacity .25s ease, visibility .25s ease;
+  }
+
+  .mobile-nav.open {
+    max-height: 480px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .72rem;
+  }
+
+  .scroll-top-rail {
+    display: none;
+  }
+
+  .hero-layout,
+  .about-layout,
+  .what-layout,
+  .support-heading,
+  .experience-layout,
+  .credential-layout,
+  .contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-layout {
+    gap: 34px;
+  }
+
+  .hero-copy p:not(.eyebrow) {
+    max-width: 620px;
+  }
+
+  .hero-photo {
+    width: min(100%, 620px);
+    justify-self: start;
+  }
+
+  .about-layout,
+  .support-heading,
+  .credential-layout,
+  .experience-layout {
+    gap: 24px;
+  }
+
+  .stats-strip,
+  .profile-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .what-layout {
+    gap: 30px;
+  }
+
+  #services .service-visual {
+    width: min(100%, 620px);
+  }
+
+  .support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .support-grid .support-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .skills-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-inner {
+    gap: 34px;
+    align-items: start;
+  }
+
+  .contact-cta {
+    text-align: left;
+  }
+}
+
+/* -------------------------
+   Phones / portrait tablets
+   ------------------------- */
+@media (max-width: 760px) {
+  body {
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .page-shell,
+  main .page-shell:not(.header-shell) {
+    width: min(calc(100% - 30px), 1320px) !important;
+  }
+
+  .mega-word {
+    width: calc(100% - 14px) !important;
+    max-width: calc(100% - 14px) !important;
+    margin-right: 14px !important;
+    padding-top: 12px;
+  }
+
+  .mega-word-inner {
+    font-size: clamp(4.25rem, 23vw, 8rem);
+  }
+
+  .section-block {
+    padding-block: clamp(58px, 12vw, 76px);
+  }
+
+  .hero-section {
+    padding-top: 44px;
+  }
+
+  h1 {
+    font-size: clamp(2.65rem, 11.5vw, 4.25rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+
+  h2,
+  .about-main h2,
+  .support-heading h2 {
+    font-size: clamp(2.2rem, 9.5vw, 3.35rem);
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+
+  .experience-title h2 {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .stats-strip,
+  .profile-facts {
+    width: 100%;
+    margin-top: 34px;
+  }
+
+  .stats-strip > div {
+    min-height: 90px;
+  }
+
+  .profile-facts > div {
+    padding: 18px 12px 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  #services .single-what-card {
+    min-height: clamp(270px, 65vw, 380px);
+  }
+
+  .support-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .support-grid .support-card:last-child {
+    grid-column: auto;
+  }
+
+  .support-card {
+    min-height: clamp(260px, 70vw, 390px);
+  }
+
+  .type-marquee {
+    padding-block: 22px 28px;
+  }
+
+  .type-marquee span {
+    font-size: clamp(3.2rem, 17vw, 6rem);
+  }
+
+  .job {
+    grid-template-columns: minmax(110px, .3fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .credential-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credentials-section .credential-list article {
+    min-height: 125px;
+    padding: 18px;
+  }
+
+  .contact-section {
+    padding: 64px 0 44px;
+  }
+
+  .contact-section .contact-inner,
+  main .contact-section .contact-inner.page-shell,
+  .footer .page-shell {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .social-footer {
+    gap: 14px 18px;
+  }
+
+  .contact-section .social-footer a,
+  .contact-section .social-footer span {
+    font-size: clamp(14px, 4vw, 17px) !important;
+  }
+
+  .contact-cta a {
+    max-width: 100%;
+    gap: 14px;
+    font-size: clamp(2.6rem, 12vw, 4.6rem);
+  }
+
+  /* Keep the desktop reveal directions, timing, and stagger on mobile. */
+}
+
+/* -------------------------
+   Small phones
+   ------------------------- */
+@media (max-width: 560px) {
+  .page-shell,
+  main .page-shell:not(.header-shell) {
+    width: calc(100% - 24px) !important;
+  }
+
+  .nav-row,
+  .mobile-nav {
+    padding-inline: 12px;
+  }
+
+  .hero-section {
+    padding-top: 34px;
+  }
+
+  .hero-layout {
+    gap: 28px;
+  }
+
+  .hero-copy p:not(.eyebrow) {
+    font-size: .82rem;
+  }
+
+  .stats-strip,
+  .profile-facts,
+  .service-list,
+  .skills-band,
+  .credential-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats-strip > div,
+  .profile-facts > div {
+    border-right: 0;
+  }
+
+  .stats-strip > div:not(:last-child),
+  .profile-facts > div:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .profile-facts > div {
+    padding-right: 0;
+  }
+
+  .service-list {
+    gap: 0;
+  }
+
+  .service-list article {
+    padding: 18px 0;
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .job-meta {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
+
+  .skills-band span {
+    min-height: 64px;
+  }
+
+  .credential-list {
+    gap: 10px !important;
+  }
+
+  .contact-cta a {
+    font-size: clamp(2.35rem, 13vw, 3.5rem);
+  }
+
+  .footer .page-shell {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Extra-narrow phones (320px class devices). */
+@media (max-width: 380px) {
+  .mega-word-inner {
+    font-size: 4rem;
+  }
+
+  h1 {
+    font-size: 2.45rem;
+  }
+
+  h2,
+  .about-main h2,
+  .support-heading h2 {
+    font-size: 2.05rem;
+  }
+
+  .outline-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .contact-cta a {
+    font-size: 2.25rem;
+  }
+}
+
+/* Responsive layouts intentionally inherit the desktop animation system:
+   left/right/bottom directions, original transition durations, and stagger delays.
+   Horizontal overflow clipping above keeps off-canvas entrance motion from
+   widening narrow viewports. */
+
+/* Desktop-style reveal and marquee motion are intentionally retained at
+   every responsive breakpoint, including tablet and mobile. */
+
+/* Final specificity fixes for the compact-navigation breakpoint. */
+@media (max-width: 960px) {
+  .topbar .nav-row .desktop-nav {
+    display: none !important;
+  }
+
+  .topbar .nav-row {
+    display: flex;
+  }
+}
+
+
+/* Cross-browser horizontal overflow fallback. */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+
+/* =========================================================
+   MOBILE HEADER — RESTORE ABIGAIL AT THE VERY TOP
+   Keep MENU in the compact navigation row below the wordmark.
+   ========================================================= */
+@media (max-width: 960px) {
+  .topbar .header-shell {
+    display: block !important;
+    padding-top: 0 !important;
+  }
+
+  .topbar .mega-word {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    order: -1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 10px !important;
+    visibility: visible;
+  }
+
+  .topbar .mega-word-inner {
+    display: inline-block !important;
+  }
+
+  .topbar .nav-row {
+    position: relative;
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar .mega-word {
+    padding-top: 8px !important;
+  }
+
+  .topbar .mega-word-inner {
+    font-size: clamp(4.15rem, 22.5vw, 6.8rem) !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE-ONLY STICKY MENU
+   ABIGAIL remains part of the normal page flow. Once the
+   compact MENU row reaches the viewport top, only the menu
+   stays fixed for easier navigation.
+   ========================================================= */
+@media (max-width: 960px) {
+  .topbar.mobile-sticky-active .nav-row {
+    position: fixed !important;
+    z-index: 1200;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    background: rgba(248, 243, 241, .96);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(62, 55, 54, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Preserve the menu row's original document space so the
+     page does not jump when the row switches to fixed. */
+  .topbar.mobile-sticky-active .header-shell::after {
+    display: block;
+    height: var(--mobile-sticky-height, 58px);
+    content: "";
+  }
+
+  /* When the sticky hamburger is opened farther down the page,
+     keep the dropdown directly underneath the fixed menu row. */
+  .topbar.mobile-sticky-active .mobile-nav {
+    position: fixed;
+    z-index: 1190;
+    top: var(--mobile-sticky-height, 58px);
+    right: 0;
+    left: 0;
+    width: 100% !important;
+    margin: 0;
+    padding-inline: 14px;
+    background: rgba(248, 243, 241, .98);
+    box-shadow: 0 16px 28px rgba(62, 55, 54, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .topbar.mobile-sticky-active .mobile-nav:not(.open) {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar.mobile-sticky-active .mobile-nav {
+    padding-inline: 12px;
+  }
 }
